@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Show do Lovão ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+              url('https://i.imgur.com/IkaTy66.jpeg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* 📱 Tela 9:16 */
+.screen {
+  width: 100%;
+  max-width: 430px; /* padrão celular */
+  height: 100%;
+  max-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Caixa do quiz */
+.container {
+  background: rgba(255,255,255,0.9);
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+button {
+  display: block;
+  margin: 10px auto;
+  padding: 14px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #e63b5a;
+}
+
+#imagemFinal {
+  display: none;
+  margin-top: 20px;
+}
+
+img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* 💘 Corações */
+.heart {
+  position: absolute;
+  top: -50px;
+  font-size: 20px;
+  animation: cair linear infinite;
+  opacity: 0.8;
+  z-index: 1;
+}
+
+@keyframes cair {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Música -->
+<audio id="musica" src="https://youtu.be/K3JGxj2rvAs?si=7Lk4xyurYvzM5DIC" loop></audio>
+
+<div class="screen">
+
+  <div class="container">
+    <h1>Quiz de Casal 💘</h1>
+    <p id="pergunta"></p>
+    <div id="respostas"></div>
+
+    <div id="imagemFinal">
+      <h2>VOCÊ VENCEU, PEGUE SEU PRÊMIO🏆</h2>
+      <img src="https://i.imgur.com/fU4JgoV.jpeg">
+    </div>
+  </div>
+
+</div>
+
+<script>
+const quiz = [
+  {
+    pergunta: "Onde nos conhecemos?",
+    respostas: ["Balneário", "Instagram", "Festa", "Rua"],
+    correta: 0
+  },
+  {
+    pergunta: "Qual minha comida favorita?",
+    respostas: ["Pizza", "Hambúrguer", "Pastel", "Sushi"],
+    correta: 2
+  },
+  {
+    pergunta: "Qual a nossa música??",
+    respostas: ["Cofrinho do amor", "I follow rivers", "Eu amo você", "Poesia 2"],
+    correta: 1
+  },
+  {
+    pergunta: "Onde foi nosso primeiro Beijo?",
+    respostas: ["Cinema", "Lagoa", "Shopping", "Pizzaria"],
+    correta: 3
+  },
+  {
+    pergunta: "Qual meu maior defeito?",
+    respostas: ["Ciúmes", "Preguiça", "Teimosia", "Perfeição demais"],
+    correta: 2
+  },
+  {
+    pergunta: "O que eu mais gosto em você?",
+    respostas: ["Sorriso", "Olhos", "Jeito", "Tudo ❤️"],
+    correta: 3
+  },
+  {
+    pergunta: "Você me ama?",
+    respostas: ["Nhem", "Talvez", "Demais", "Batata"],
+    correta: 2
+  }
+];
+
+let etapaAtual = 0;
+
+function mostrarPergunta() {
+  const perguntaEl = document.getElementById("pergunta");
+  const respostasEl = document.getElementById("respostas");
+
+  perguntaEl.innerText = quiz[etapaAtual].pergunta;
+  respostasEl.innerHTML = "";
+
+  quiz[etapaAtual].respostas.forEach((resposta, index) => {
+    const botao = document.createElement("button");
+    botao.innerText = resposta;
+    botao.onclick = () => verificarResposta(index);
+    respostasEl.appendChild(botao);
+  });
+}
+
+function verificarResposta(index) {
+  if (index === quiz[etapaAtual].correta) {
+    etapaAtual++;
+
+    if (etapaAtual < quiz.length) {
+      mostrarPergunta();
+    } else {
+      document.getElementById("pergunta").style.display = "none";
+      document.getElementById("respostas").style.display = "none";
+      document.getElementById("imagemFinal").style.display = "block";
+    }
+  } else {
+    alert("Errou 😭 VOLTE PRO COMEÇO!");
+    etapaAtual = 0;
+    mostrarPergunta();
+  }
+}
+
+/* 🎵 Música (ativa no primeiro toque) */
+document.body.addEventListener("click", () => {
+  document.getElementById("musica").play();
+}, { once: true });
+
+/* 💘 Gerar corações */
+function criarCoracao() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+}
+
+setInterval(criarCoracao, 300);
+
+mostrarPergunta();
+</script>
+
+</body>
+</html>
